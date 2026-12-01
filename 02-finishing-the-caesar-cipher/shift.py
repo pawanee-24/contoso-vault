@@ -1,6 +1,6 @@
 ALPHABET_SIZE = 26
 
-# read a messade and a key
+# read a message and a key
 message: str = input("Message: ")
 key: int = int(input("Key: "))
 
