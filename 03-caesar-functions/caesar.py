@@ -1,43 +1,37 @@
-ALPHABET_SIZE = 26
 
-# if you need your functions to do completely diferent things ->
-# - define seperate function
+# if you need your functions to do completely different things ->
+# - define separate function
 #
 # if you need the same function run with different data ->
 # - call the same function multiple times 
 
+ALPHABET_SIZE: int = 26
 #==============================================================
 # encryption and decryption with function
 #==============================================================
 
 def shift_char(character: str, key: int) -> str:
     
-        # check whether the character is an uppercase letter (A-Z)
-        if "A" <= character <= "Z":
-            shifted = ord(character) + key
-            if shifted > ord("Z"):
-                shifted -= ALPHABET_SIZE
+    # Unchanged non-alphabetic characters
+    if not character.isalpha():
+        return character
 
-            if shifted < ord("A"):
-                 shifted += ALPHABET_SIZE
+    # Determine the ASCII value based on the character's case
+    base_value: int
 
-            return chr(shifted) 
+    if character.isupper():
+        base_value = ord("A")
+    else:
+        base_value = ord("a")
 
-        # check whether the character is an lowercase letter (a-z)
-        elif  "a" <= character <= "z": 
-            shifted = ord(character) + key
-            if shifted > ord("z"):
-                shifted -= ALPHABET_SIZE
+    # shift the character within the alphabet
+    position: int = ord(character) - base_value
+    shifted_position: int = (position + key) % ALPHABET_SIZE
+    shifted_character: str = chr(base_value + shifted_position)
 
-            if shifted < ord("a"):
-                 shifted += ALPHABET_SIZE
-
-            return chr(shifted)
-
-        # unchanged non-alphabetic characters
-        else:
-            return character
-
+    return shifted_character
+    
+   
 #===========================================
 # encrypt function
 #===========================================
